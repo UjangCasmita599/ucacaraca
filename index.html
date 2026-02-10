@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daffa Nur Fauzi - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --cyber-red: #ff0a3c;
+      --cyber-dark-red: #8b0020;
+      --cyber-black: #0a0a0f;
+      --cyber-gray: #1a1a25;
+      --neon-glow: 0 0 10px #ff0a3c, 0 0 20px #ff0a3c, 0 0 40px #ff0a3c;
+    }
+    
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #ff0a3c #0a0a0f;
+    }
+    
+    *::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    *::-webkit-scrollbar-track {
+      background: #0a0a0f;
+    }
+    
+    *::-webkit-scrollbar-thumb {
+      background: #ff0a3c;
+      border-radius: 4px;
+    }
+    
+    .font-cyber {
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .font-body {
+      font-family: 'Rajdhani', sans-serif;
+    }
+    
+    .neon-text {
+      text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor;
+    }
+    
+    .neon-border {
+      box-shadow: inset 0 0 20px rgba(255, 10, 60, 0.3), 0 0 20px rgba(255, 10, 60, 0.5);
+    }
+    
+    .cyber-line {
+      background: linear-gradient(90deg, transparent, #ff0a3c, transparent);
+      height: 1px;
+    }
+    
+    .glitch {
+      position: relative;
+    }
+    
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .glitch::before {
+      animation: glitch-1 2s infinite linear alternate-reverse;
+      color: #00ffff;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    }
+    
+    .glitch::after {
+      animation: glitch-2 3s infinite linear alternate-reverse;
+      color: #ff00ff;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    }
+    
+    @keyframes glitch-1 {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-2px); }
+      40% { transform: translateX(2px); }
+      60% { transform: translateX(-1px); }
+      80% { transform: translateX(1px); }
+    }
+    
+    @keyframes glitch-2 {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(2px); }
+      40% { transform: translateX(-2px); }
+      60% { transform: translateX(1px); }
+      80% { transform: translateX(-1px); }
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 0 30px rgba(255, 10, 60, 0.6);
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, #ff0a3c, #ff4d6d);
+      box-shadow: 0 0 10px #ff0a3c;
+      transition: width 1s ease-out;
+    }
+    
+    .cyber-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .cyber-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .cyber-btn:hover::before {
+      left: 100%;
+    }
+    
+    .cyber-btn:hover {
+      box-shadow: 0 0 20px #ff0a3c, 0 0 40px #ff0a3c;
+      transform: scale(1.05);
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .scan-line {
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff0a3c, transparent);
+      animation: scan 3s linear infinite;
+      opacity: 0.5;
+    }
+    
+    @keyframes scan {
+      0% { top: 0; }
+      100% { top: 100%; }
+    }
+    
+    .grid-bg {
+      background-image: 
+        linear-gradient(rgba(255, 10, 60, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 10, 60, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    
+    .hex-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ff0a3c' fill-opacity='0.05'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    .profile-frame {
+      position: relative;
+    }
+    
+    .profile-frame::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      background: linear-gradient(45deg, #ff0a3c, #8b0020, #ff0a3c, #8b0020);
+      background-size: 400% 400%;
+      animation: gradient-border 3s ease infinite;
+      z-index: -1;
+      clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+    }
+    
+    @keyframes gradient-border {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .clip-cyber {
+      clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+    }
+    
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, #ff0a3c, transparent);
+      margin-top: 10px;
+    }
+    
+    nav a {
+      position: relative;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff0a3c;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 10px #ff0a3c;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.8s ease forwards;
+    }
+    
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+  </style>
+</head>
+<body class="h-full font-body bg-[#0a0a0f] text-gray-100">
+  <div id="app-wrapper" class="h-full w-full overflow-auto grid-bg hex-pattern">
+    
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-[#ff0a3c]/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-[#ff0a3c] to-[#8b0020] clip-cyber flex items-center justify-center">
+              <span class="font-cyber font-bold text-white text-lg">D</span>
+            </div>
+            <span class="font-cyber text-[#ff0a3c] text-lg sm:text-xl neon-text" id="logo-name">DAFFA</span>
+          </div>
+          
+          <nav class="hidden md:flex items-center gap-8">
+            <a href="#home" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">HOME</a>
+            <a href="#about" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">ABOUT</a>
+            <a href="#skills" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">SKILLS</a>
+            <a href="#portfolio" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">PORTFOLIO</a>
+            <a href="#experience" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">EXPERIENCE</a>
+            <a href="#contact" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">CONTACT</a>
+          </nav>
+          
+          <button id="mobile-menu-btn" class="md:hidden text-[#ff0a3c] p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0f]/95 border-t border-[#ff0a3c]/30">
+        <nav class="flex flex-col items-center py-4 gap-4">
+          <a href="#home" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">HOME</a>
+          <a href="#about" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">ABOUT</a>
+          <a href="#skills" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">SKILLS</a>
+          <a href="#portfolio" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">PORTFOLIO</a>
+          <a href="#experience" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">EXPERIENCE</a>
+          <a href="#contact" class="font-cyber text-sm tracking-wider hover:text-[#ff0a3c] transition-colors">CONTACT</a>
+        </nav>
+      </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+      <div class="scan-line"></div>
+      
+      <!-- Decorative Elements -->
+      <div class="absolute top-20 left-10 w-32 h-32 border border-[#ff0a3c]/20 rotate-45 opacity-30"></div>
+      <div class="absolute bottom-20 right-10 w-48 h-48 border border-[#ff0a3c]/20 rotate-12 opacity-20"></div>
+      <div class="absolute top-1/3 right-1/4 w-4 h-4 bg-[#ff0a3c] opacity-50 animate-pulse"></div>
+      <div class="absolute bottom-1/3 left-1/4 w-2 h-2 bg-[#ff0a3c] opacity-30 animate-pulse"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          
+          <!-- Profile Image -->
+          <div class="fade-in delay-1">
+            <div class="profile-frame floating">
+              <div class="w-64 h-64 sm:w-80 sm:h-80 clip-cyber overflow-hidden relative">
+                <img 
+                  src="https://raw.githubusercontent.com/NiaCasmita599/uca/refs/heads/main/IMG-20260209-WA0156.jpg" 
+                  alt="Daffa Nur Fauzi"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #ff0a3c, #8b0020)'; this.alt='Photo unavailable';"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/50 to-transparent"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Hero Content -->
+          <div class="text-center lg:text-left">
+            <div class="fade-in delay-2">
+              <p class="font-cyber text-[#ff0a3c] text-sm sm:text-base tracking-[0.3em] mb-4">// WELCOME TO MY WORLD</p>
+            </div>
+            
+            <div class="fade-in delay-3">
+              <h1 class="font-cyber text-4xl sm:text-5xl lg:text-7xl font-bold mb-4 glitch" data-text="DAFFA NUR FAUZI" id="hero-name">
+                <span class="text-white">DAFFA</span>
+                <span class="text-[#ff0a3c] neon-text"> NUR FAUZI</span>
+              </h1>
+            </div>
+            
+            <div class="fade-in delay-4">
+              <div class="flex items-center justify-center lg:justify-start gap-3 mb-6">
+                <div class="w-12 h-[2px] bg-[#ff0a3c]"></div>
+                <p class="font-cyber text-lg sm:text-xl text-[#ff0a3c] tracking-wider" id="hero-tagline">BERMAIN GAME</p>
+                <div class="w-12 h-[2px] bg-[#ff0a3c]"></div>
+              </div>
+            </div>
+            
+            <div class="fade-in delay-5">
+              <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed" id="hero-intro">
+                Saya adalah individu yang berdedikasi, teliti, dan memiliki semangat tinggi dalam mengembangkan kemampuan di bidang yang saya tekuni.
+              </p>
+            </div>
+            
+            <div class="fade-in delay-5 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <a href="#portfolio" class="cyber-btn font-cyber px-8 py-4 bg-[#ff0a3c] text-white text-sm tracking-wider border border-[#ff0a3c] hover:bg-transparent">
+                LIHAT PORTOFOLIO
+              </a>
+              <a href="#contact" class="cyber-btn font-cyber px-8 py-4 bg-transparent text-[#ff0a3c] text-sm tracking-wider border border-[#ff0a3c] hover:bg-[#ff0a3c] hover:text-white">
+                HUBUNGI SAYA
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <span class="font-cyber text-xs tracking-widest text-[#ff0a3c]">SCROLL</span>
+        <div class="w-6 h-10 border-2 border-[#ff0a3c] rounded-full flex justify-center">
+          <div class="w-1.5 h-3 bg-[#ff0a3c] rounded-full mt-2 animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff0a3c]/5 to-transparent"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center mb-16">
+          <p class="font-cyber text-[#ff0a3c] text-sm tracking-[0.3em] mb-2">// 01</p>
+          <h2 class="font-cyber text-3xl sm:text-4xl lg:text-5xl font-bold">
+            <span class="text-white">TENTANG</span>
+            <span class="text-[#ff0a3c] neon-text"> SAYA</span>
+          </h2>
+          <div class="cyber-line w-32 mx-auto mt-4"></div>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- About Content -->
+          <div class="space-y-6">
+            <div class="neon-border bg-[#1a1a25]/80 p-6 sm:p-8 rounded-lg card-hover">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-[#ff0a3c]/20 rounded flex items-center justify-center">
+                  <svg class="w-5 h-5 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                </div>
+                <h3 class="font-cyber text-xl text-[#ff0a3c]">LATAR BELAKANG</h3>
+              </div>
+              <p class="text-gray-400 leading-relaxed">
+                Latar belakang saya terbentuk dari berbagai pengalaman belajar dan keterlibatan dalam kegiatan yang membantu mengembangkan keterampilan, kedisiplinan, serta tanggung jawab dalam bekerja. Setiap proses yang saya jalani menjadi pembelajaran berharga untuk terus berkembang, beradaptasi, dan memberikan hasil terbaik dalam setiap kesempatan yang diberikan.
+              </p>
+            </div>
+            
+            <div class="neon-border bg-[#1a1a25]/80 p-6 sm:p-8 rounded-lg card-hover">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-[#ff0a3c]/20 rounded flex items-center justify-center">
+                  <svg class="w-5 h-5 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                </div>
+                <h3 class="font-cyber text-xl text-[#ff0a3c]">MINAT</h3>
+              </div>
+              <p class="text-gray-400 leading-relaxed">
+                Saya memiliki minat yang besar dalam mengembangkan kemampuan, mempelajari hal-hal baru, serta terlibat dalam pekerjaan yang menuntut kreativitas, ketelitian, dan tanggung jawab. Saya senang bekerja dalam lingkungan yang dinamis dan kolaboratif, di mana saya dapat terus belajar dan memberikan kontribusi positif.
+              </p>
+            </div>
+          </div>
+          
+          <!-- About Cards Right -->
+          <div class="space-y-6">
+            <div class="neon-border bg-[#1a1a25]/80 p-6 sm:p-8 rounded-lg card-hover">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-[#ff0a3c]/20 rounded flex items-center justify-center">
+                  <svg class="w-5 h-5 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <h3 class="font-cyber text-xl text-[#ff0a3c]">PENGALAMAN</h3>
+              </div>
+              <p class="text-gray-400 leading-relaxed">
+                Saya telah memiliki pengalaman dalam berbagai kegiatan yang membantu saya mengembangkan keterampilan, kedisiplinan, serta kemampuan bekerja sama dalam tim. Dari setiap pengalaman tersebut, saya belajar untuk bertanggung jawab, mengelola waktu dengan baik, dan menyelesaikan tugas secara efektif serta efisien.
+              </p>
+            </div>
+            
+            <div class="neon-border bg-[#1a1a25]/80 p-6 sm:p-8 rounded-lg card-hover">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-[#ff0a3c]/20 rounded flex items-center justify-center">
+                  <svg class="w-5 h-5 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                  </svg>
+                </div>
+                <h3 class="font-cyber text-xl text-[#ff0a3c]">KEUNGGULAN</h3>
+              </div>
+              <p class="text-gray-400 leading-relaxed text-lg">
+                ⚡ Mampu berkomunikasi dengan cepat
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <p class="font-cyber text-[#ff0a3c] text-sm tracking-[0.3em] mb-2">// 02</p>
+          <h2 class="font-cyber text-3xl sm:text-4xl lg:text-5xl font-bold">
+            <span class="text-white">KEAHLIAN</span>
+            <span class="text-[#ff0a3c] neon-text"> SAYA</span>
+          </h2>
+          <div class="cyber-line w-32 mx-auto mt-4"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-12">
+          <!-- Hard Skills -->
+          <div class="neon-border bg-[#1a1a25]/80 p-6 sm:p-8 rounded-lg">
+            <h3 class="font-cyber text-2xl text-[#ff0a3c] mb-8 flex items-center gap-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+              HARD SKILLS
+            </h3>
+            
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-cyber text-sm">HTML</span>
+                  <span class="font-cyber text-sm text-[#ff0a3c]">85%</span>
+                </div>
+                <div class="h-3 bg-[#1a1a25] rounded-full overflow-hidden">
+                  <div class="skill-bar h-full rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-cyber text-sm">CSS</span>
+                  <span class="font-cyber text-sm text-[#ff0a3c]">80%</span>
+                </div>
+                <div class="h-3 bg-[#1a1a25] rounded-full overflow-hidden">
+                  <div class="skill-bar h-full rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-cyber text-sm">JavaScript</span>
+                  <span class="font-cyber text-sm text-[#ff0a3c]">70%</span>
+                </div>
+                <div class="h-3 bg-[#1a1a25] rounded-full overflow-hidden">
+                  <div class="skill-bar h-full rounded-full" style="width: 70%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-cyber text-sm">Desain Grafis</span>
+                  <span class="font-cyber text-sm text-[#ff0a3c]">75%</span>
+                </div>
+                <div class="h-3 bg-[#1a1a25] rounded-full overflow-hidden">
+                  <div class="skill-bar h-full rounded-full" style="width: 75%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Soft Skills -->
+          <div class="neon-border bg-[#1a1a25]/80 p-6 sm:p-8 rounded-lg">
+            <h3 class="font-cyber text-2xl text-[#ff0a3c] mb-8 flex items-center gap-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+              SOFT SKILLS
+            </h3>
+            
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-[#0a0a0f]/50 p-4 rounded-lg border border-[#ff0a3c]/20 card-hover text-center">
+                <div class="w-12 h-12 mx-auto mb-3 bg-[#ff0a3c]/20 rounded-full flex items-center justify-center">
+                  <svg class="w-6 h-6 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                  </svg>
+                </div>
+                <span class="font-cyber text-sm">Komunikasi</span>
+              </div>
+              
+              <div class="bg-[#0a0a0f]/50 p-4 rounded-lg border border-[#ff0a3c]/20 card-hover text-center">
+                <div class="w-12 h-12 mx-auto mb-3 bg-[#ff0a3c]/20 rounded-full flex items-center justify-center">
+                  <svg class="w-6 h-6 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                  </svg>
+                </div>
+                <span class="font-cyber text-sm">Kerja Tim</span>
+              </div>
+              
+              <div class="bg-[#0a0a0f]/50 p-4 rounded-lg border border-[#ff0a3c]/20 card-hover text-center">
+                <div class="w-12 h-12 mx-auto mb-3 bg-[#ff0a3c]/20 rounded-full flex items-center justify-center">
+                  <svg class="w-6 h-6 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                  </svg>
+                </div>
+                <span class="font-cyber text-sm">Kreativitas</span>
+              </div>
+              
+              <div class="bg-[#0a0a0f]/50 p-4 rounded-lg border border-[#ff0a3c]/20 card-hover text-center">
+                <div class="w-12 h-12 mx-auto mb-3 bg-[#ff0a3c]/20 rounded-full flex items-center justify-center">
+                  <svg class="w-6 h-6 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <span class="font-cyber text-sm">Manajemen Waktu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 relative">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff0a3c]/5 to-transparent"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center mb-16">
+          <p class="font-cyber text-[#ff0a3c] text-sm tracking-[0.3em] mb-2">// 03</p>
+          <h2 class="font-cyber text-3xl sm:text-4xl lg:text-5xl font-bold">
+            <span class="text-white">PORTOFOLIO</span>
+            <span class="text-[#ff0a3c] neon-text"> SAYA</span>
+          </h2>
+          <div class="cyber-line w-32 mx-auto mt-4"></div>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <div class="group neon-border bg-[#1a1a25]/80 rounded-lg overflow-hidden card-hover">
+            <div class="h-48 bg-gradient-to-br from-[#ff0a3c]/30 to-[#8b0020]/30 relative flex items-center justify-center">
+              <svg class="w-16 h-16 text-[#ff0a3c] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <div class="absolute inset-0 bg-[#ff0a3c]/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-cyber text-lg text-white mb-2">Web Development</h3>
+              <p class="text-gray-400 text-sm mb-4">Pengembangan website modern dengan teknologi terkini</p>
+              <div class="flex gap-2">
+                <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">HTML</span>
+                <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">CSS</span>
+                <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">JS</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Project 2 -->
+          <div class="group neon-border bg-[#1a1a25]/80 rounded-lg overflow-hidden card-hover">
+            <div class="h-48 bg-gradient-to-br from-[#ff0a3c]/30 to-[#8b0020]/30 relative flex items-center justify-center">
+              <svg class="w-16 h-16 text-[#ff0a3c] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <div class="absolute inset-0 bg-[#ff0a3c]/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-cyber text-lg text-white mb-2">Desain Grafis</h3>
+              <p class="text-gray-400 text-sm mb-4">Desain visual kreatif untuk berbagai kebutuhan</p>
+              <div class="flex gap-2">
+                <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">Design</span>
+                <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">Creative</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Project 3 -->
+          <div class="group neon-border bg-[#1a1a25]/80 rounded-lg overflow-hidden card-hover">
+            <div class="h-48 bg-gradient-to-br from-[#ff0a3c]/30 to-[#8b0020]/30 relative flex items-center justify-center">
+              <svg class="w-16 h-16 text-[#ff0a3c] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+              </svg>
+              <div class="absolute inset-0 bg-[#ff0a3c]/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-cyber text-lg text-white mb-2">Gaming Projects</h3>
+              <p class="text-gray-400 text-sm mb-4">Proyek dan karya terkait dunia gaming</p>
+              <div class="flex gap-2">
+                <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">Gaming</span>
+                <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">Esports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <p class="font-cyber text-[#ff0a3c] text-sm tracking-[0.3em] mb-2">// 04</p>
+          <h2 class="font-cyber text-3xl sm:text-4xl lg:text-5xl font-bold">
+            <span class="text-white">PENGALAMAN</span>
+            <span class="text-[#ff0a3c] neon-text"> SAYA</span>
+          </h2>
+          <div class="cyber-line w-32 mx-auto mt-4"></div>
+        </div>
+        
+        <div class="max-w-3xl mx-auto">
+          <div class="relative">
+            <!-- Timeline Line -->
+            <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#ff0a3c] to-transparent"></div>
+            
+            <!-- Experience Item -->
+            <div class="relative pl-20 pb-12">
+              <div class="absolute left-4 w-8 h-8 bg-[#ff0a3c] rounded-full flex items-center justify-center shadow-lg shadow-[#ff0a3c]/50">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              
+              <div class="neon-border bg-[#1a1a25]/80 p-6 sm:p-8 rounded-lg card-hover">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                  <h3 class="font-cyber text-xl text-[#ff0a3c]">Anggota Ekstrakurikuler Badminton</h3>
+                  <span class="font-cyber text-sm text-gray-500 mt-2 sm:mt-0">ORGANISASI</span>
+                </div>
+                <p class="text-gray-400 leading-relaxed">
+                  Aktif sebagai anggota ekstrakurikuler badminton, mengembangkan keterampilan olahraga, kerja sama tim, dan kedisiplinan melalui latihan rutin dan kompetisi.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                  <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">🏸 Badminton</span>
+                  <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">👥 Teamwork</span>
+                  <span class="px-3 py-1 bg-[#ff0a3c]/20 text-[#ff0a3c] text-xs font-cyber rounded">🎯 Discipline</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff0a3c]/5 to-transparent"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center mb-16">
+          <p class="font-cyber text-[#ff0a3c] text-sm tracking-[0.3em] mb-2">// 05</p>
+          <h2 class="font-cyber text-3xl sm:text-4xl lg:text-5xl font-bold">
+            <span class="text-white">HUBUNGI</span>
+            <span class="text-[#ff0a3c] neon-text"> SAYA</span>
+          </h2>
+          <div class="cyber-line w-32 mx-auto mt-4"></div>
+          <p class="text-gray-400 mt-6 max-w-xl mx-auto">
+            Tertarik untuk bekerja sama atau ingin mengetahui lebih lanjut? Jangan ragu untuk menghubungi saya!
+          </p>
+        </div>
+        
+        <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <!-- Email -->
+          <a href="mailto:fauzidaffa859@gmail.com" class="group neon-border bg-[#1a1a25]/80 p-8 rounded-lg card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-[#ff0a3c]/20 rounded-full flex items-center justify-center group-hover:bg-[#ff0a3c]/40 transition-colors">
+              <svg class="w-8 h-8 text-[#ff0a3c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-cyber text-[#ff0a3c] mb-2">EMAIL</h3>
+            <p class="text-gray-400 text-sm break-all" id="contact-email">fauzidaffa859@gmail.com</p>
+          </a>
+          
+          <!-- WhatsApp -->
+          <a href="https://wa.me/6281320550789" target="_blank" rel="noopener noreferrer" class="group neon-border bg-[#1a1a25]/80 p-8 rounded-lg card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-[#ff0a3c]/20 rounded-full flex items-center justify-center group-hover:bg-[#ff0a3c]/40 transition-colors">
+              <svg class="w-8 h-8 text-[#ff0a3c]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+            <h3 class="font-cyber text-[#ff0a3c] mb-2">WHATSAPP</h3>
+            <p class="text-gray-400 text-sm" id="contact-whatsapp">081320550789</p>
+          </a>
+          
+          <!-- Instagram -->
+          <a href="https://instagram.com/daffanf33" target="_blank" rel="noopener noreferrer" class="group neon-border bg-[#1a1a25]/80 p-8 rounded-lg card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-[#ff0a3c]/20 rounded-full flex items-center justify-center group-hover:bg-[#ff0a3c]/40 transition-colors">
+              <svg class="w-8 h-8 text-[#ff0a3c]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </div>
+            <h3 class="font-cyber text-[#ff0a3c] mb-2">INSTAGRAM</h3>
+            <p class="text-gray-400 text-sm" id="contact-instagram">@daffanf33</p>
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-8 border-t border-[#ff0a3c]/30 bg-[#0a0a0f]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-gradient-to-br from-[#ff0a3c] to-[#8b0020] clip-cyber flex items-center justify-center">
+              <span class="font-cyber font-bold text-white text-sm">D</span>
+            </div>
+            <span class="font-cyber text-[#ff0a3c] text-sm">DAFFA NUR FAUZI</span>
+          </div>
+          
+          <p class="font-cyber text-gray-500 text-xs tracking-wider">
+            ©️ DAFFA FAUZI – 2026 | ALL RIGHTS RESERVED
+          </p>
+          
+          <div class="flex items-center gap-4">
+            <a href="mailto:fauzidaffa859@gmail.com" class="text-gray-500 hover:text-[#ff0a3c] transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/6281320550789" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-[#ff0a3c] transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com/daffanf33" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-[#ff0a3c] transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  
+  <script>
+    const defaultConfig = {
+      full_name: 'Daffa Nur Fauzi',
+      tagline: 'Bermain Game',
+      intro_text: 'Saya adalah individu yang berdedikasi, teliti, dan memiliki semangat tinggi dalam mengembangkan kemampuan di bidang yang saya tekuni.',
+      email: 'fauzidaffa859@gmail.com',
+      whatsapp: '081320550789',
+      instagram: 'daffanf33',
+      primary_color: '#ff0a3c',
+      secondary_color: '#8b0020',
+      background_color: '#0a0a0f',
+      surface_color: '#1a1a25',
+      text_color: '#f3f4f6'
+    };
+    
+    async function onConfigChange(config) {
+      // Update hero section
+      const heroName = document.getElementById('hero-name');
+      if (heroName) {
+        const fullName = config.full_name || defaultConfig.full_name;
+        const nameParts = fullName.split(' ');
+        const firstName = nameParts[0] || '';
+        const restName = nameParts.slice(1).join(' ') || '';
+        heroName.innerHTML = `<span class="text-white">${firstName}</span><span class="text-[${config.primary_color || defaultConfig.primary_color}] neon-text"> ${restName}</span>`;
+        heroName.setAttribute('data-text', fullName);
+      }
+      
+      const logoName = document.getElementById('logo-name');
+      if (logoName) {
+        const fullName = config.full_name || defaultConfig.full_name;
+        logoName.textContent = fullName.split(' ')[0]?.toUpperCase() || 'DAFFA';
+      }
+      
+      const heroTagline = document.getElementById('hero-tagline');
+      if (heroTagline) {
+        heroTagline.textContent = (config.tagline || defaultConfig.tagline).toUpperCase();
+      }
+      
+      const heroIntro = document.getElementById('hero-intro');
+      if (heroIntro) {
+        heroIntro.textContent = config.intro_text || defaultConfig.intro_text;
+      }
+      
+      // Update contact info
+      const contactEmail = document.getElementById('contact-email');
+      if (contactEmail) {
+        contactEmail.textContent = config.email || defaultConfig.email;
+        contactEmail.closest('a').href = `mailto:${config.email || defaultConfig.email}`;
+      }
+      
+      const contactWhatsapp = document.getElementById('contact-whatsapp');
+      if (contactWhatsapp) {
+        contactWhatsapp.textContent = config.whatsapp || defaultConfig.whatsapp;
+        const waNumber = (config.whatsapp || defaultConfig.whatsapp).replace(/^0/, '62');
+        contactWhatsapp.closest('a').href = `https://wa.me/${waNumber}`;
+      }
+      
+      const contactInstagram = document.getElementById('contact-instagram');
+      if (contactInstagram) {
+        const ig = config.instagram || defaultConfig.instagram;
+        contactInstagram.textContent = `@${ig.replace('@', '')}`;
+        contactInstagram.closest('a').href = `https://instagram.com/${ig.replace('@', '')}`;
+      }
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['full_name', config.full_name || defaultConfig.full_name],
+        ['tagline', config.tagline || defaultConfig.tagline],
+        ['intro_text', config.intro_text || defaultConfig.intro_text],
+        ['email', config.email || defaultConfig.email],
+        ['whatsapp', config.whatsapp || defaultConfig.whatsapp],
+        ['instagram', config.instagram || defaultConfig.instagram]
+      ]);
+    }
+    
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+    
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+    
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+  </script>
+</body>
+</html>
